@@ -224,7 +224,7 @@ function load(fn,args,done){$('view').className='wrap';$('view').innerHTML='<div
   var ok=function(d){done(d);window.scrollTo(0,0);},ng=function(m){$('view').innerHTML='<div class="err">読み込めませんでした：'+esc(m)+'</div>';};
   if(GAS){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){ng(e&&e.message);});r[fn].apply(r,args||[]);return;}
   api({a:'call',fn:fn,args:args||[],t:tokGet()}).then(function(x){if(x&&x.ok)return ok(x.data);if(x&&x.error==='auth'){tokSet('');return lockScreen('この端末の登録が切れています。もう一度登録してください。');}ng(apiMsg(x));}).catch(function(){ng('通信できませんでした');});}
-function oldLink(d,label){return d&&d.oldAdmin?'<a class="old" href="'+esc(d.oldAdmin)+'" target="_blank" rel="noopener">'+esc(label||'変更は今の管理画面で ›')+'</a>':'<div class="note">（今の管理画面のURLが未設定です）</div>';}
+function oldLink(d,label){return d&&d.oldAdmin?'<a class="old" href="'+esc(d.oldAdmin)+'" target="_blank" rel="noopener">'+esc(label||'変更は今の管理画面で ›')+'</a>':'<div class="note">'+(GAS?'（今の管理画面のURLが未設定です）':'変更は、Googleログインの管理画面（今までのURL）から行います。')+'</div>';}
 function go(t){S.tab=t;S.cust=null;nav();
   if(t==='today')load('v2Today',[],vToday);
   if(t==='cust')load('v2Customers',[],vList);
@@ -338,7 +338,7 @@ function vOther(d){head('その他','ときどき使うもの');vc('other');var 
   $('view').innerHTML='<div class="card menu">'+it(ic('add'),'新しいお客様を登録')+it(ic('doc'),'契約を追加')+it(ic('cal'),'カレンダー（月・週）')+it(ic('book'),'お客様の代わりに予約')+it(ic('inbox'),'新規申込み（確認待ち）',d.apps+'件')+it(ic('rule'),'規約・ルール早見表')+it(ic('link'),'お客様用リンクをコピー')+
     '<a class="row" href="'+esc(d.sheet)+'" target="_blank" rel="noopener"><span>'+ic('sheet')+' 管理シートを開く</span><span class="muted">›</span></a>'+
     (GAS?'<a class="row" href="javascript:void 0" target="_self" onclick="openPair();return false"><span>'+ic('link')+' この端末を上部表示なしで使う</span><span class="muted">›</span></a>':'<a class="row" href="javascript:void 0" target="_self" onclick="unpairMe();return false"><span>'+ic('link')+' この端末の登録を解除</span><span class="muted">›</span></a>')+'</div>'+
-    '<div class="note">'+(u?'ここの項目は、今の管理画面（新しいタブ）で開きます。':'今の管理画面のURLが未設定です（スクリプト プロパティ OLD_ADMIN_URL）。')+'<br>この試作は見るだけです。書き込みはしません。</div>';}
+    '<div class="note">'+(u?'ここの項目は、今の管理画面（新しいタブ）で開きます。':GAS?'今の管理画面のURLが未設定です（スクリプト プロパティ OLD_ADMIN_URL）。':'この画面からは見るだけです。登録・変更はGoogleログインの管理画面（今までのURL）から行います。')+'<br>この試作は見るだけです。書き込みはしません。</div>';}
 
 function openSheet(h){$('sheetIn').innerHTML=h+'<div style="text-align:center;margin-top:12px"><button class="btn sec" onclick="closeSheet()">閉じる</button></div>';$('sheet').classList.add('on');}
 function closeSheet(){$('sheet').classList.remove('on');}
