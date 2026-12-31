@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ja"><head><base target="_top"><meta charset="utf-8"><title>GLOW UP. 管理</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GLOW UP.管理"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0a08"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap">
+<style>
+/* r6（2026-12-30）：公式LINEマイページ（glowup-liff mypage-v2.html・黒×金テーマ 12/16）と色・文字・角・影・飾り線をそろえた */
+:root{--gold:#d4af37;--gold2:#e9cf86;--gold3:#f0d68c;--ink:#f3ecdc;--ink2:#d7cfbd;--muted:#b4a98f;--muted2:#8f866f;
+  --line:rgba(212,175,55,.26);--line2:rgba(212,175,55,.14);--bg:#0b0a08;--card:#15130f;--card2:#1c1914;--field:#0f0e0b;
+  --gg:linear-gradient(135deg,#f7e7ad 0%,#dfbd5e 38%,#b8902f 72%,#8d6722 100%);
+  --hair:linear-gradient(90deg,rgba(212,175,55,0),rgba(212,175,55,.55) 50%,rgba(212,175,55,0));
+  --serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;
+  --sans:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  --red:#ffb4a8;--redbg:rgba(255,143,128,.12);--redln:rgba(255,143,128,.35);--grn:#9fdca9;--grnbg:rgba(159,220,169,.1);--grnln:rgba(159,220,169,.32);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+body{max-width:480px;margin:0 auto;min-height:100vh;
+  background:radial-gradient(120% 60% at 50% -10%,#221e16 0%,rgba(11,10,8,0) 60%),linear-gradient(160deg,#0d0c0a 0%,#0b0a08 50%,#100e0b 100%);background-attachment:fixed}
+.ic{display:inline-block;width:1em;height:1em;vertical-align:-.14em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.top{background:linear-gradient(180deg,#0b0a08,#12100c);color:var(--ink);padding:calc(14px + env(safe-area-inset-top)) 16px 12px;position:relative;border-bottom:1px solid var(--line)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--hair)}
+.top .brand{font-family:"Cinzel",var(--serif);font-weight:700;font-size:15px;letter-spacing:.24em;color:#e2c27a;text-shadow:0 1px 0 rgba(0,0,0,.6),0 0 18px rgba(212,175,55,.18)}
+.top .brand small{font-family:var(--serif);font-size:11px;letter-spacing:.3em;color:var(--muted);margin-left:8px;font-weight:600}
+.top h1{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:.08em;margin-top:6px;color:var(--ink)}
+.top .sub{font-size:12.5px;color:var(--muted);margin-top:3px;letter-spacing:.03em}
+.top .back{position:absolute;right:14px;top:calc(16px + env(safe-area-inset-top));color:var(--gold2);font-size:13px;cursor:pointer;border:1px solid rgba(212,175,55,.45);border-radius:99px;padding:4px 12px}
+.wrap{padding:14px 12px calc(100px + env(safe-area-inset-bottom))}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px 14px;margin-bottom:12px;box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 8px 24px rgba(0,0,0,.28)}
+.card h2{font-family:var(--serif);font-size:14.5px;font-weight:700;letter-spacing:.1em;color:var(--gold2);margin-bottom:10px;padding-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative}
+.card h2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--hair)}
+.card h2 small{font-family:var(--sans);font-weight:normal;font-size:12px;color:var(--muted);letter-spacing:.02em}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line2);font-size:14px;color:var(--ink)}
+.card .row:first-of-type{border-top:none}
+.row b{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted);font-size:12px}
+.tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;background:rgba(212,175,55,.12);color:var(--gold3);border:1px solid rgba(212,175,55,.3);margin-left:4px;white-space:nowrap;font-weight:700;letter-spacing:.03em}
+.tag.red{background:var(--redbg);color:var(--red);border-color:var(--redln)}
+.tag.yel{background:rgba(212,175,55,.16);color:var(--gold3);border-color:rgba(212,175,55,.45)}
+.tag.grn{background:var(--grnbg);color:var(--grn);border-color:var(--grnln)}
+.tag.gry{background:#1f1c16;color:var(--muted);border-color:rgba(180,169,143,.25)}
+.todo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.todo div{background:var(--field);border:1px solid var(--line2);border-radius:12px;padding:11px 12px;font-size:12px;cursor:pointer;color:var(--muted);letter-spacing:.04em;transition:border-color .15s}
+.todo div:hover{border-color:rgba(212,175,55,.5)}
+.todo div b{display:block;font-family:var(--serif);font-size:24px;margin-top:3px;color:var(--ink);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.todo div .muted{display:block;margin-top:2px;line-height:1.5}
+.todo .hot{background:linear-gradient(160deg,#241712 0%,#120d0b 100%);border-color:var(--redln)}
+.todo .hot b{color:var(--red)}
+.btn{display:inline-block;background:var(--gg);color:#0b0a08;border-radius:12px;padding:9px 16px;font-size:13px;font-weight:800;letter-spacing:.04em;text-decoration:none;border:none;cursor:pointer;box-shadow:0 6px 18px rgba(212,175,55,.22)}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid rgba(212,175,55,.45);box-shadow:none}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:linear-gradient(180deg,#12100c,#0b0a08);border-top:1px solid var(--line);display:flex;padding:8px 0 calc(14px + env(safe-area-inset-bottom));z-index:5}
+.nav::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--hair)}
+.nav div{flex:1;text-align:center;font-size:11px;color:var(--muted2);cursor:pointer;letter-spacing:.08em}
+.nav div i{display:block;font-style:normal;font-size:21px;margin-bottom:3px;line-height:1}
+.nav .on{color:var(--gold2);font-weight:700}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs div{flex:1;text-align:center;background:var(--card);border-radius:12px;padding:10px 0;font-size:13.5px;color:var(--muted);border:1px solid var(--line);cursor:pointer;letter-spacing:.06em;min-height:42px}
+.tabs .on{background:var(--gg);color:#0b0a08;border-color:transparent;font-weight:800;box-shadow:0 4px 14px rgba(212,175,55,.25)}
+.search{width:100%;background:var(--field);border-radius:12px;padding:11px 12px 11px 38px;font-size:14px;margin-bottom:10px;border:1px solid rgba(212,175,55,.35);color:var(--ink);font-family:var(--sans)}
+.search::placeholder{color:#6f685a}.search:focus{outline:2px solid rgba(212,175,55,.6);outline-offset:0}
+.pcode{width:100%;background:var(--field);border-radius:12px;padding:13px 14px;font-size:20px;letter-spacing:.12em;text-align:center;border:1px solid rgba(212,175,55,.45);color:var(--ink);font-family:var(--sans)}
+.pcode:focus{outline:2px solid rgba(212,175,55,.6);outline-offset:0}.pcodebig{text-align:center;margin:14px 0;font-family:var(--serif);font-size:26px;letter-spacing:.1em;color:var(--gold2)}
+.sbox{position:relative}.sbox .ic{position:absolute;left:13px;top:13px;color:var(--gold);font-size:16px}
+.cust{display:block;cursor:pointer}
+.cust .nm{font-weight:700;font-size:15px;color:var(--ink);letter-spacing:.03em}
+.cust .pl{font-size:12px;color:var(--muted);margin-top:3px}
+.cust .td{font-size:12.5px;margin-top:5px;color:var(--ink2)}
+.cust .td.muted{color:var(--muted2)}
+table.wk{width:100%;border-collapse:separate;border-spacing:3px;font-size:11px;table-layout:fixed}
+table.wk th{font-size:11px;color:var(--muted);font-weight:normal;padding:2px;letter-spacing:.1em}
+table.wk td{border-radius:9px;padding:5px 4px;vertical-align:top;line-height:1.35;height:52px;word-break:break-all;cursor:pointer;border:1px solid transparent}
+table.wk td.d{background:none;font-weight:700;font-size:12px;text-align:center;cursor:default;color:var(--ink2);font-family:var(--serif)}
+td.g{background:rgba(159,220,169,.18);border-color:var(--grnln)!important;color:var(--ink)}
+td.y{background:rgba(212,175,55,.16);border-color:rgba(212,175,55,.45)!important;color:#f3dc94}
+td.n{background:#0d0c0a;color:var(--muted2);border:1px dashed rgba(180,169,143,.3)!important}
+td.w0{background:#1b1914;border:1px dashed rgba(212,175,55,.18)!important;color:var(--ink2)}
+td .p{color:var(--muted);font-size:10px}td .a{font-weight:700;font-size:11px}
+td.wt{background:none;text-align:center;font-size:11px;cursor:default;color:var(--ink)}
+.legend{font-size:11px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:middle;margin:0 4px 0 10px;border:1px solid transparent}
+.legend .lg{background:rgba(159,220,169,.18);border-color:var(--grnln)}.legend .ly{background:rgba(212,175,55,.16);border-color:rgba(212,175,55,.45)}
+.legend .ln{background:#0d0c0a;border:1px dashed rgba(180,169,143,.4)}.legend .lw{background:#1b1914;border:1px dashed rgba(212,175,55,.3)}
+.bar{height:6px;border-radius:4px;background:#26231d;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gg);border-radius:4px}
+.big{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:.02em;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.menu .row{font-size:15px;padding:15px 2px;cursor:pointer;text-decoration:none;color:var(--ink);letter-spacing:.04em}
+.menu .row .ic{color:var(--gold);font-size:18px;margin-right:12px;vertical-align:-.2em}
+.menu .row:hover{color:var(--gold2)}
+.note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.7}
+.err{color:#ff8f80;padding:20px;font-size:14px}
+.load{color:var(--muted);padding:40px;text-align:center;font-size:13px;letter-spacing:.2em}
+.load::before{content:"";display:block;width:42px;height:42px;margin:0 auto 14px;border-radius:50%;border:2px solid rgba(212,175,55,.2);border-top-color:var(--gold);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.66);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.sheet .in{background:linear-gradient(180deg,#1b1813,#12100d);border-top:1px solid rgba(212,175,55,.5);width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:18px 16px;max-height:80vh;overflow:auto;box-shadow:0 -12px 32px rgba(0,0,0,.6);color:var(--ink)}
+.sheet .in h2{font-family:var(--serif);color:var(--gold2);letter-spacing:.08em}
+.sheet img{width:100%;border-radius:12px;margin-top:8px;background:#22201a;border:1px solid var(--line2)}
+.old{display:block;text-align:center;margin-top:10px;font-size:12.5px;color:var(--gold2);text-decoration:none;letter-spacing:.04em}
+.old::after{content:"";display:block;width:120px;height:1px;margin:6px auto 0;background:var(--hair)}
+.ctable{display:none}
+.cam{color:var(--gold);font-size:12px;margin-right:2px}
+a{color:var(--gold2)}
+/* r5（12/29）：パソコン（横幅960px以上）。スマホの並びは上のまま */
+@media (min-width:960px){
+  body{max-width:none}
+  .top{margin-left:232px;padding:24px 36px 18px}
+  .top .brand{display:none}
+  .top h1{font-size:26px}
+  .top .back{right:36px;top:28px;font-size:13.5px}
+  .wrap{margin-left:232px;padding:26px 36px 52px;max-width:1460px}
+  .nav{top:0;bottom:0;right:auto;width:232px;max-width:none;margin:0;flex-direction:column;justify-content:flex-start;border-top:none;border-right:1px solid var(--line);padding:26px 14px;gap:6px;background:linear-gradient(180deg,#12100c 0%,#0b0a08 60%)}
+  .nav::before{content:"GLOW UP.";order:-2;position:static;height:auto;background:none;display:block;font-family:"Cinzel",var(--serif);font-weight:700;font-size:21px;letter-spacing:.24em;color:#e2c27a;text-shadow:0 0 18px rgba(212,175,55,.2);padding:0 12px 4px}
+  .nav::after{content:"MANAGEMENT";display:block;order:-1;font-family:"Cinzel",var(--serif);font-size:10px;letter-spacing:.42em;color:var(--muted);padding:0 12px 20px;margin-bottom:10px;border-bottom:1px solid var(--line2)}
+  .nav div{flex:none;display:flex;align-items:center;gap:12px;text-align:left;font-size:15px;padding:12px 14px;border-radius:12px;color:var(--muted);border:1px solid transparent}
+  .nav div i{display:inline-block;width:22px;text-align:center;margin:0;font-size:19px;color:var(--gold)}
+  .nav div:hover{border-color:var(--line);color:var(--ink)}
+  .nav .on{background:var(--gg);color:#0b0a08;box-shadow:0 4px 14px rgba(212,175,55,.22)}
+  .nav .on i{color:#0b0a08}
+  .card{padding:18px 20px;margin-bottom:0}
+  .card h2{font-size:16px}
+  .wrap>.card,.wrap>.tabs,.wrap>.old,.wrap>.note{margin-bottom:16px}
+  .v-today{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+  .v-today>.card{margin:0}
+  .v-today>.c-todo{grid-column:1/-1}
+  .v-today .todo{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .v-today .todo div{padding:16px 18px;font-size:13px}
+  .v-today .todo div b{font-size:32px}
+  .v-money{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+  .v-money>*{margin:0!important}
+  .v-money>.tabs{grid-column:1/-1;max-width:460px}
+  .v-money>.c-unpaid{grid-row:span 2}
+  .v-other .card,.v-other .note{max-width:720px}
+  .v-list .tabs,.v-list .sbox{max-width:560px}
+  .v-list .clist{display:none}
+  .tscroll{overflow-x:auto}
+  .ctable{display:table;width:100%;min-width:980px;border-collapse:collapse;font-size:14px}
+  .ctable th{text-align:left;font-family:var(--serif);font-size:12px;color:var(--gold2);font-weight:600;letter-spacing:.12em;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .ctable td{padding:13px 12px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--ink)}
+  .ctable td.nw{white-space:nowrap}
+  .ctable tr.cr{cursor:pointer}.ctable tr.cr:hover td{background:rgba(212,175,55,.06)}
+  .ctable .nm{font-weight:700;white-space:nowrap;letter-spacing:.03em}
+  .ctable .tag{margin-left:0;margin-right:4px}
+  .pcgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+  .pcgrid>div>.card{margin-bottom:18px}
+  .pcgrid .old{margin:0 0 18px}
+  .today3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+  .today3 .row{border-top:none;justify-content:flex-start;gap:16px}
+  .today3 .row>span:first-child{color:var(--muted);font-size:13px}
+  table.wk{font-size:13px;border-spacing:5px}
+  table.wk col:first-child{width:70px!important}
+  table.wk col:last-child{width:80px!important}
+  table.wk td{height:64px;padding:7px 8px}
+  table.wk td.d{white-space:nowrap}
+  td .p{font-size:11px}td .a{font-size:13px}
+  .sheet{align-items:center}
+  .sheet .in{max-width:600px;border-radius:18px;margin-left:232px;border:1px solid rgba(212,175,55,.5)}
+}
+</style></head>
+<body>
+<div id="top" class="top"><div class="brand">GLOW UP.<small>管理</small></div><h1 id="ttl">読み込み中…</h1><div class="sub" id="sub"></div><div class="back" id="back" style="display:none" onclick="goList()">‹ 一覧</div></div>
+<div class="wrap" id="view"><div class="load">読み込み中…</div></div>
+<div class="nav" id="nav"></div>
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="in" id="sheetIn"></div></div>
+<script>
+var S={tab:'today',cust:null,custTab:'plan',end:'',month:'',filter:'all',q:'',data:{}};
+/* r7（2026-12-31）：同じ画面を2か所で使う。GAS＝Googleログインの今のURL（上部表示あり）／それ以外＝GitHub Pages の新しい画面（上部表示なし）
+   新しい画面は、データを「アクセス：全員」のデプロイの doPost から受け取る。登録した端末の合いかぎ（この端末の localStorage と IndexedDB）を毎回つける */
+var GAS=!!(window.google&&google.script&&google.script.run);
+var API_URL='https://script.google.com/macros/s/AKfycbx9HlQdlg48voRIbf4SNlXTM_LF1_mMRERExEB9ef4jIIEvvTKs5KsExfNeFDUIRQW9/exec';
+var TK='gu_admin_tok';
+function tokGet(){try{return localStorage.getItem(TK)||'';}catch(e){return '';}}
+function tokSet(t){try{if(t)localStorage.setItem(TK,t);else localStorage.removeItem(TK);}catch(e){}idbSet(t);}
+function idbOpen(cb){try{var r=indexedDB.open('gu-admin',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv');};r.onsuccess=function(){cb(r.result);};r.onerror=function(){cb(null);};}catch(e){cb(null);}}
+function idbSet(t){idbOpen(function(db){if(!db)return;try{var st=db.transaction('kv','readwrite').objectStore('kv');if(t)st.put(t,'tok');else st.delete('tok');}catch(e){}});}
+function idbGet(cb){idbOpen(function(db){if(!db)return cb('');try{var q=db.transaction('kv','readonly').objectStore('kv').get('tok');q.onsuccess=function(){cb(q.result||'');};q.onerror=function(){cb('');};}catch(e){cb('');}});}
+function api(body){return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),credentials:'omit',cache:'no-store',redirect:'follow'}).then(function(r){return r.json();});}
+function apiMsg(x){var e=x&&x.error;return e==='locked'?'まちがいが続いたため、15分ほど止めています':e==='off'?'いまは止めています':e==='run'?((x&&x.msg)||'エラー'):'エラー';}
+function devName(){var u=navigator.userAgent;return (/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Macintosh/.test(u)?'Mac':/Windows/.test(u)?'Windows':'端末')+(navigator.standalone?'（ホーム画面）':'');}
+function lockScreen(msg){head('この端末は未登録です','はじめに1回だけ登録します');vc('lock');$('nav').innerHTML='';
+  $('view').innerHTML='<div class="card"><h2>この端末を登録</h2><div class="muted" style="line-height:1.9">Googleログインの管理画面（今までのURL）を開いて、「その他」→「この端末を上部表示なしで使う」に出る連携コード（10分・1回だけ）を入れてください。</div>'+
+    (msg?'<div class="err" style="padding:12px 0 0">'+esc(msg)+'</div>':'')+
+    '<input id="pcode" class="pcode" style="margin-top:14px" placeholder="xxxx-xxxx-xxxx" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="latin">'+
+    '<button class="btn" style="margin-top:12px;width:100%;padding:13px" onclick="pairDo($(\'pcode\').value)">この端末を登録</button></div>';}
+function pairDo(code){code=String(code||'').trim();if(!code)return;$('view').innerHTML='<div class="load">登録中…</div>';
+  api({a:'pair',code:code,name:devName()}).then(function(x){if(x&&x.ok&&x.token){tokSet(x.token);go('today');}else lockScreen(x&&x.error==='code'?'コードがちがうか、期限（10分）が切れています。':apiMsg(x));}).catch(function(){lockScreen('通信できませんでした。');});}
+function unpairMe(){if(!confirm('この端末の登録を解除しますか？'))return;var t=tokGet();
+  api({a:'unpair',t:t}).catch(function(){}).then(function(){tokSet('');lockScreen('この端末の登録を解除しました。');});}
+/* Googleの今のURLだけ：連携コードを出す・登録ずみの端末を見る/解除 */
+function openPair(){openSheet('<div class="load">連携コードを作っています…</div>');
+  google.script.run.withSuccessHandler(pairSheet).withFailureHandler(function(e){openSheet('<div class="err">'+esc(e&&e.message)+'</div>');}).v2PairStart();}
+function pairSheet(r){var dv=r.devices||[];
+  openSheet('<h2 style="font-size:16px;margin-bottom:8px">上部表示なしで使う</h2><div class="muted" style="line-height:1.9">この端末で使うなら下のボタン。iPhoneのホーム画面アプリなど別の場所で使うときは、そこで新しい画面を開いて、このコードを入れます（10分・1回だけ）。</div>'+
+    '<div class="pcodebig">'+esc(r.code)+'</div><a class="btn" style="display:block;text-align:center;padding:12px" href="'+esc(r.url)+'" target="_blank" rel="noopener">この端末で新しい画面を開く ›</a>'+
+    '<div class="muted" style="margin-top:8px;word-break:break-all;font-size:12px">新しい画面：'+esc(String(r.url).split('#')[0])+'</div>'+
+    '<h2 style="font-size:15px;margin:18px 0 6px">登録ずみの端末</h2>'+(dv.length?dv.map(function(d){return '<div class="row"><span>'+esc(d.name)+'<br><span class="muted">'+esc(d.at)+' 登録・'+esc(d.exp)+'まで</span></span><button class="btn sec" onclick="revokeDev(\''+idq(d.id)+'\')">解除</button></div>';}).join(''):'<div class="muted">まだありません</div>'));}
+function revokeDev(id){if(!confirm('この端末の登録を解除しますか？'))return;
+  google.script.run.withSuccessHandler(function(){openPair();}).withFailureHandler(function(e){openSheet('<div class="err">'+esc(e&&e.message)+'</div>');}).v2DevRevoke(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function yen(n){return '¥'+Number(n||0).toLocaleString('ja-JP');}
+function idq(s){return String(s==null?'':s).replace(/[^\w-]/g,'');}   /* onclick に入れるIDは英数字だけ */
+function $(id){return document.getElementById(id);}
+/* r6：絵文字をやめて、金の線のアイコン（SVG） */
+var IC={
+ today:'<path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4.2"/>',
+ cust:'<circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.6-3.6 3.2-5.6 6.2-5.6s5.6 2 6.2 5.6"/><path d="M15.5 4.9a3.2 3.2 0 0 1 0 6.2M17.6 14.6c2 .7 3.3 2.6 3.6 5.4"/>',
+ money:'<circle cx="12" cy="12" r="9"/><path d="M8.6 7.4 12 12l3.4-4.6M12 12v5.4M9 12.6h6M9 15.2h6"/>',
+ other:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>',
+ add:'<circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.6-3.6 3.2-5.6 6.2-5.6 1.6 0 3 .5 4.1 1.5M18 13v6M15 16h6"/>',
+ doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+ cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+ book:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15l2.2 2.2 4.8-4.8"/>',
+ inbox:'<path d="M4 13l2.2-8h11.6L20 13v6.5H4z"/><path d="M4 13h4.5l1 2h5l1-2H20"/>',
+ rule:'<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
+ link:'<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/>',
+ sheet:'<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9h17M3.5 14.5h17M9.5 3.5v17"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+ cam:'<path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>'
+};
+function ic(k,cls){return '<svg class="ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(IC[k]||'')+'</svg>';}
+function actHtml(t){return esc(t).replace(/📷 ?/g,ic('cam','cam'));}   /* サーバーの「📷」は写真ありの印。画面では金のカメラの線アイコンにする */
+function isPC(){return !!(window.matchMedia&&window.matchMedia('(min-width:960px)').matches);}
+function vc(n){$('view').className='wrap v-'+n;}   /* r5：画面ごとの並べ方（パソコン用のCSS） */
+function head(t,s,back){$('ttl').textContent=t;$('sub').textContent=s||'';$('back').style.display=back?'block':'none';}
+function nav(){var t=[['today','今日'],['cust','お客様'],['money','お金'],['other','その他']];
+  $('nav').innerHTML=t.map(function(x){return '<div class="'+(S.tab===x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')"><i>'+ic(x[0])+'</i>'+x[1]+'</div>';}).join('');}
+function load(fn,args,done){$('view').className='wrap';$('view').innerHTML='<div class="load">読み込み中…</div>';
+  var ok=function(d){done(d);window.scrollTo(0,0);},ng=function(m){$('view').innerHTML='<div class="err">読み込めませんでした：'+esc(m)+'</div>';};
+  if(GAS){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){ng(e&&e.message);});r[fn].apply(r,args||[]);return;}
+  api({a:'call',fn:fn,args:args||[],t:tokGet()}).then(function(x){if(x&&x.ok)return ok(x.data);if(x&&x.error==='auth'){tokSet('');return lockScreen('この端末の登録が切れています。もう一度登録してください。');}ng(apiMsg(x));}).catch(function(){ng('通信できませんでした');});}
+function oldLink(d,label){return d&&d.oldAdmin?'<a class="old" href="'+esc(d.oldAdmin)+'" target="_blank" rel="noopener">'+esc(label||'変更は今の管理画面で ›')+'</a>':'<div class="note">（今の管理画面のURLが未設定です）</div>';}
+function go(t){S.tab=t;S.cust=null;nav();
+  if(t==='today')load('v2Today',[],vToday);
+  if(t==='cust')load('v2Customers',[],vList);
+  if(t==='money')load('v2Money',[S.month],vMoney);
+  if(t==='other')load('v2Other',[],vOther);}
+
+/* ① 今日 */
+function vToday(d){S.data.today=d;head('今日',d.label);vc('today');var t=d.todo;
+  function box(cls,label,n,unit,sub,onclick){return '<div class="'+(cls&&n?cls:'')+'" onclick="'+onclick+'">'+esc(label)+'<b>'+n+unit+'</b><span class="muted">'+esc(sub||'')+'</span></div>';}
+  var h='<div class="card c-todo"><h2>やること <small>押すとその画面へ</small></h2><div class="todo">'+
+    box('hot','未入金',t.unpaid.n,'件',t.unpaid.n?yen(t.unpaid.yen):'',"go('money')")+
+    box('hot','ジム未手配',t.gym.n,'件',t.gym.first,"go('cust')")+
+    box('hot','FB下書きの確認',t.fb.n,'件',t.fb.n?'シートで確認':'確認待ちなし',"openFb()")+
+    box('','2日以上記録なし',t.quiet.n,'人',t.quiet.list.slice(0,3).map(function(x){return x.name.replace(/\s|　/g,'')+'様';}).join('・')+(t.quiet.n>3?' ほか'+(t.quiet.n-3)+'人':''),"showList('quiet')")+
+    box('hot','新規申込み',t.apps.n,'件',t.apps.list.slice(0,2).map(function(x){return x.name;}).join('・'),"showList('apps')")+
+    box('hot','体調の赤信号',t.red.n,'人',t.red.list.slice(0,2).map(function(x){return x.name;}).join('・'),"showList('red')")+
+    '</div></div>';
+  function books(title,sub,list){return '<div class="card"><h2>'+title+' <small>'+esc(sub)+'</small></h2>'+(list.length?list.map(function(b){
+    return '<div class="row cust" onclick="openCust(\''+idq(b.cid)+'\')"><div style="display:flex;justify-content:space-between;gap:6px"><div><b>'+esc(b.time)+'</b>　'+esc(b.name)+' 様<br><span class="muted">'+esc((b.gym?b.gym+'・':'')+b.kind)+'</span></div>'+
+      '<span>'+(b.appr?'<span class="tag yel">'+esc(b.appr)+'</span>':'')+(b.gymState?'<span class="tag '+(b.gymState==='確定'?'grn':b.gymState==='ジム取れず'?'red':'yel')+'">'+esc(b.gymState)+'</span>':'')+'</span></div></div>';}).join(''):'<div class="muted">予約はありません</div>')+
+    (list.some(function(b){return b.gymState==='ジム確定待ち';})?'<div class="muted" style="margin-top:6px">ジムが取れたら、うーじさんのLINEの「ジムが取れた（確定）」を押してください。</div>':'')+'</div>';}
+  h+=books('今日の予約',d.todayBooks.length+'件',d.todayBooks)+books('明日の予約',d.tomorrowLabel,d.tomorrowBooks);
+  var r=d.records;
+  h+='<div class="card"><h2>今日の記録 <small>朝〜いま</small></h2><div class="row"><span>体重</span><span><b>'+r.weight+'人</b> <span class="muted">/ '+r.total+'人'+(r.pre?'（開始前'+r.pre+'人を含む）':'')+'</span></span></div><div class="row"><span>食事の記録</span><b>'+r.meal+'人</b></div><div class="row"><span>ファスティングできた</span><b>'+r.fast+'人</b></div></div>';
+  $('view').innerHTML=h;}
+function showList(k){var t=S.data.today.todo[k];var ttl={quiet:'2日以上記録なし',apps:'新規申込み',red:'体調の赤信号'}[k];
+  var h='<h2 style="font-size:16px;margin-bottom:8px">'+ttl+'</h2>'+(t.list.length?t.list.map(function(x){return '<div class="row cust" onclick="closeSheet();openCust(\''+idq(x.cid)+'\')"><span>'+esc(x.name)+' 様</span><span class="muted">'+esc(x.last||x.plan||x.what||'')+' ›</span></div>';}).join(''):'<div class="muted">ありません</div>');
+  if(k==='apps')h+=oldLink(S.data.today,'受付の確定は今の管理画面で ›');
+  openSheet(h);}
+function openFb(){openSheet('<h2 style="font-size:16px;margin-bottom:8px">FB下書きの確認</h2><div class="muted">確定は、今までどおり管理シートの「FB下書き」タブで行います。</div>');}
+
+/* ② お客様 一覧 */
+function vList(d){S.data.list=d;var real=d.list.filter(function(c){return !c.test;}),pre=real.filter(function(c){return c.pre;}).length;   /* r5（レビュー中1）：人数はテストを外す */
+  head('お客様','契約中 '+real.length+'人'+(pre?'（うち開始前 '+pre+'人）':'')+(real.length<d.list.length?'・テスト '+(d.list.length-real.length)+'人':''));vc('list');renderList();}
+function renderList(){var d=S.data.list,f=S.filter,q=S.q;
+  var L=d.list.filter(function(c){if(f==='personal'&&!c.personal)return false;if(f==='online'&&!c.online)return false;if(f==='unpaid'&&!c.unpaid)return false;if(q&&c.name.replace(/\s|　/g,'').indexOf(q.replace(/\s|　/g,''))<0)return false;return true;});
+  var tabs=[['all','ぜんぶ'],['personal','パーソナル'],['online','オンライン'],['unpaid','未入金']];
+  var h='<div class="sbox">'+ic('search')+'<input class="search" id="q" placeholder="名前でさがす" value="'+esc(q)+'" oninput="S.q=this.value;renderListBody()"></div>'+
+    '<div class="tabs">'+tabs.map(function(t){return '<div class="'+(f===t[0]?'on':'')+'" onclick="S.filter=\''+t[0]+'\';renderList()">'+t[1]+'</div>';}).join('')+'</div><div class="card" id="lb"></div>';
+  $('view').innerHTML=h;renderListBody();}
+function renderListBody(){var d=S.data.list,f=S.filter,q=S.q;
+  var L=d.list.filter(function(c){if(f==='personal'&&!c.personal)return false;if(f==='online'&&!c.online)return false;if(f==='unpaid'&&!c.unpaid)return false;if(q&&c.name.replace(/\s|　/g,'').indexOf(q.replace(/\s|　/g,''))<0)return false;return true;});
+  function rec(c){return c.last==='今日'?'<span class="tag grn">記録 今日</span>':c.last?'<span class="tag yel">記録 '+esc(c.last)+'</span>':'<span class="tag gry">記録なし</span>';}
+  var mob=L.length?L.map(function(c){
+    return '<div class="row cust" onclick="openCust(\''+idq(c.cid)+'\')"><div class="nm">'+esc(c.name)+' 様 '+rec(c)+(c.unpaid?'<span class="tag red">未入金</span>':'')+(c.pre?'<span class="tag">開始前</span>':'')+(c.trial?'<span class="tag">お試し</span>':'')+(c.test?'<span class="tag">テスト</span>':'')+'</div>'+
+      '<div class="pl">'+esc(c.plan||'')+'</div><div class="td'+(c.today?'':' muted')+'">'+(c.today?'今日：'+esc(c.today):'今日の予定：なし')+'</div></div>';}).join(''):'<div class="muted">見つかりません</div>';
+  /* r5：パソコンは表（列を増やす）。スマホは上の一覧のまま */
+  var pc=L.length?'<div class="tscroll"><table class="ctable"><tr><th>お名前</th><th>種類</th><th>プラン・残り回数</th><th>次の予約</th><th>今日の予定</th><th>最後の記録</th><th>入金</th></tr>'+L.map(function(c){
+    return '<tr class="cr" onclick="openCust(\''+idq(c.cid)+'\')"><td class="nm">'+esc(c.name)+' 様'+(c.pre?' <span class="tag">開始前</span>':'')+(c.trial?' <span class="tag">お試し</span>':'')+(c.test?' <span class="tag">テスト</span>':'')+'</td>'+
+      '<td class="nw">'+esc([c.personal?'パーソナル':'',c.online?'オンライン':''].filter(Boolean).join('・')||'—')+'</td>'+
+      '<td>'+esc(c.plan||'—')+'</td><td>'+(c.next?esc(c.next):'<span class="muted">なし</span>')+'</td>'+
+      '<td>'+(c.today?esc(c.today):'<span class="muted">なし</span>')+'</td><td class="nw">'+rec(c)+'</td>'+
+      '<td class="nw">'+(c.unpaid?'<span class="tag red">未入金</span>':'<span class="tag grn">OK</span>')+'</td></tr>';}).join('')+'</table></div>':'';
+  $('lb').innerHTML='<div class="clist">'+mob+'</div>'+pc;}
+function goList(){go('cust');}
+
+/* ② お客様 1人 */
+function openCust(cid){S.tab='cust';S.cust=cid;S.end='';S.custTab='plan';nav();load('v2Customer',[cid,''],vCust);}
+function shiftWeek(n){var d=S.data.cust;var t=new Date(d.week.end+'T00:00:00');t.setDate(t.getDate()+n*7);
+  var y=t.getFullYear(),m=('0'+(t.getMonth()+1)).slice(-2),dd=('0'+t.getDate()).slice(-2);S.end=y+'-'+m+'-'+dd;load('v2Customer',[S.cust,S.end],vCust);}
+function vCust(d){S.data.cust=d;head(d.name+' 様',d.plan+'・'+d.payLine,true);vc('cust');
+  var tb=d.todayBox;
+  if(isPC()){   /* r5：パソコンは タブにせず、左＝予定と記録、右＝予約・契約・入金 を並べる */
+    $('view').innerHTML='<div class="card"><h2>今日</h2><div class="today3"><div class="row"><span>体重・体脂肪</span><b>'+esc(tb.w||'まだ')+'</b></div><div class="row"><span>体調・空腹感</span><span>'+esc(tb.cond||'—')+'</span></div><div class="row"><span>予定</span><span>'+esc(tb.plan||'なし')+'</span></div></div></div>'+
+      '<div class="pcgrid"><div>'+custPlan(d)+'</div><div>'+custBook(d)+custMoney(d)+'</div></div>';
+    return;}
+  var h='<div class="card"><h2>今日</h2><div class="row"><span>体重・体脂肪</span><b>'+esc(tb.w||'まだ')+'</b></div><div class="row"><span>体調・空腹感</span><span>'+esc(tb.cond||'—')+'</span></div><div class="row"><span>予定</span><span>'+esc(tb.plan||'なし')+'</span></div></div>';
+  var tabs=[['plan','予定と記録'],['book','予約'],['money','契約・入金']];
+  h+='<div class="tabs">'+tabs.map(function(t){return '<div class="'+(S.custTab===t[0]?'on':'')+'" onclick="S.custTab=\''+t[0]+'\';vCust(S.data.cust)">'+t[1]+'</div>';}).join('')+'</div>';
+  if(S.custTab==='plan')h+=custPlan(d);if(S.custTab==='book')h+=custBook(d);if(S.custTab==='money')h+=custMoney(d);
+  $('view').innerHTML=h;}
+function custPlan(d){var w=d.week;
+  var h='<div class="card"><h2>'+esc(w.label)+' <small><span style="cursor:pointer" onclick="shiftWeek(-1)">‹ 前の週</span>　'+(w.isLatest?'<span style="color:#5e584b">次の週 ›</span>':'<span style="cursor:pointer" onclick="shiftWeek(1)">次の週 ›</span>')+'</small></h2>'+
+    '<table class="wk"><colgroup><col style="width:48px"><col><col><col><col style="width:50px"></colgroup><tr><th></th><th>朝</th><th>昼</th><th>夜</th><th>体重</th></tr>';
+  w.days.forEach(function(day,di){h+='<tr><td class="d">'+esc(day.md).replace('（','<br>').replace('）','')+'</td>';
+    day.cells.forEach(function(c,ci){var cls=c.st==='w'?'w0':c.st;h+='<td class="'+cls+'" onclick="openCell('+di+','+ci+')"><div class="p">'+esc(c.plan)+'</div><div class="a">'+actHtml(c.act)+'</div></td>';});
+    var x=day.w;h+='<td class="wt">'+(x?'<b>'+esc(x.w)+'</b><br><span class="muted">'+esc(x.f?x.f+'%':(x.cond||''))+'</span>'+(x.f&&x.cond?'<br><span class="muted">'+esc(x.cond)+'</span>':''):'<span class="muted">—</span>')+(day.snacks?'<br><span class="muted">間食'+day.snacks+'</span>':'')+'</td></tr>';});
+  h+='</table><div class="legend"><span class="lg"></span>予定どおり<span class="ly"></span>予定とちがう<span class="ln"></span>記録なし<span class="lw"></span>予定なし・まだ</div>'+
+    '<div class="muted" style="margin-top:6px">マスを押すと、写真・料理名・時間が出ます。上の段＝お客様の予定、下の段＝実際。</div></div>';
+  var s=w.sum;h+='<div class="card"><h2>この週のまとめ</h2><div class="row"><span>ファスティング（予定'+s.fastPlan+'回）</span><b>できた '+s.fastDone+'回</b></div><div class="row"><span>食事の記録</span><b>'+s.meals+'回</b></div><div class="row"><span>体重</span><b>'+(s.wFrom?esc(s.wFrom)+' → '+esc(s.wTo)+'kg'+(isFinite(s.wTo-s.wFrom)?'（'+((s.wTo-s.wFrom)>=0?'+':'−')+Math.abs(Math.round((s.wTo-s.wFrom)*10)/10)+'）':''):'記録なし')+'</b></div></div>';
+  return h;}
+function openCell(di,ci){var day=S.data.cust.week.days[di],c=day.cells[ci],slot=['朝','昼','夜'][ci];
+  var h='<h2 style="font-size:16px">'+esc(day.md)+' '+slot+'</h2><div class="muted" style="margin:4px 0 8px">予定：'+esc(c.plan)+(day.memo?'／'+esc(day.memo):'')+'</div>';
+  if(!c.items.length)h+='<div class="muted">食事の記録はありません。'+esc(c.act&&c.act.indexOf('✓')===0?'ファスティングできた（報告あり）':c.act==='ファスにした'||c.act==='ファス'?'ファスティングにした':'')+'</div>';
+  c.items.forEach(function(it){h+='<div class="row" style="display:block"><b>'+esc(it.time||'')+'</b> '+esc(it.dish||'')+'<div class="muted">'+esc(it.note||'')+'</div>'+
+    it.photos.map(function(id){return '<a href="https://drive.google.com/file/d/'+esc(id)+'/view" target="_blank" rel="noopener"><img loading="lazy" src="https://drive.google.com/thumbnail?id='+esc(id)+'&sz=w800" alt="写真"></a>';}).join('')+'</div>';});
+  openSheet(h);}
+function custBook(d){function li(b){var tag=b.state==='予約済'?((b.appr?'<span class="tag yel">'+esc(b.appr)+'</span>':'')+(b.gymState==='手配済'?'<span class="tag grn">確定</span>':b.gymState==='取れず'?'<span class="tag red">ジム取れず</span>':(b.gym&&b.gymState!=='不要')?'<span class="tag yel">ジム確定待ち</span>':'<span class="tag">予約済</span>')):'<span class="tag gry">'+esc(b.state)+'</span>';
+    return '<div class="row"><div>'+esc(b.label)+'<br><span class="muted">'+esc((b.gym?b.gym+'・':'')+b.kind)+'</span></div>'+tag+'</div>';}
+  return '<div class="card"><h2>これから <small>'+d.upcoming.length+'件</small></h2>'+(d.upcoming.length?d.upcoming.map(li).join(''):'<div class="muted">ありません</div>')+'</div>'+
+    '<div class="card"><h2>これまで <small>最近20件</small></h2>'+(d.past.length?d.past.map(li).join(''):'<div class="muted">ありません</div>')+'</div>'+oldLink(d,'完了・キャンセル・代わりに予約は今の管理画面で ›');}
+function custMoney(d){var h='<div class="card"><h2>契約</h2>'+(d.contracts.length?d.contracts.map(function(k){return '<div class="row"><div>'+esc(k.plan)+(k.monitor?'<span class="tag">モニター</span>':'')+'<br><span class="muted">'+esc(k.period)+(k.total?'・'+k.used+'/'+k.total+'回（残り'+k.left+'）':'')+'</span></div><div style="text-align:right"><b>'+yen(k.price)+'</b><br><span class="tag '+(k.pay==='済'?'grn':'red')+'">'+esc(k.pay||'—')+'</span>'+(k.active?'':'<span class="tag gry">終了</span>')+'</div></div>';}).join(''):'<div class="muted">ありません</div>')+'</div>';
+  h+='<div class="card"><h2>入金</h2>'+(d.payments.length?d.payments.map(function(p){return '<div class="row"><div>'+esc(p.month)+(p.kind?' '+esc(p.kind):'')+'<br><span class="muted">'+esc(p.state==='済'?(p.paid?p.paid+' 入金':'入金済'):(p.due?'期限 '+p.due:'期限なし'))+'</span></div><div style="text-align:right"><b>'+yen(p.amount)+'</b><br><span class="tag '+(p.state==='済'?'grn':p.state==='未'?'red':'gry')+'">'+esc(p.state)+'</span></div></div>';}).join(''):'<div class="muted">ありません</div>')+'</div>';
+  var g=d.goal;h+='<div class="card"><h2>目標</h2>'+(g?'<div class="row"><span>目標体重・体脂肪</span><b>'+esc((g.weight?g.weight+'kg':'—')+(g.fat?'・'+g.fat+'%':''))+'</b></div>'+(g.deadline?'<div class="row"><span>期限</span><span>'+esc(g.deadline)+'</span></div>':'')+(g.m3?'<div class="row" style="display:block"><span class="muted">3ヶ月後</span><br>'+esc(g.m3)+'</div>':'')+(g.vision?'<div class="row" style="display:block"><span class="muted">なりたい姿</span><br>'+esc(g.vision)+'</div>':''):'<div class="muted">まだありません</div>')+'</div>';
+  var m=d.monthly;if(m)h+='<div class="card"><h2>月の振り返り <small>'+esc(m.month)+'</small></h2>'+(m.goal?'<div class="row" style="display:block"><span class="muted">今月の目標</span><br>'+esc(m.goal)+'</div>':'')+(m.action?'<div class="row" style="display:block"><span class="muted">行動目標</span><br>'+esc(m.action)+'</div>':'')+(m.review?'<div class="row" style="display:block"><span class="muted">先月の反省</span><br>'+esc(m.review)+'</div>':'')+'</div>';
+  return h+oldLink(d,'入金済にする・支払いリンク・契約の変更は今の管理画面で ›');}
+
+/* ③ お金 */
+function vMoney(d){S.data.money=d;S.month=d.month;head('お金',d.label);vc('money');
+  var h='<div class="tabs"><div onclick="S.month=\''+d.prev+'\';go(\'money\')">‹ '+Number(d.prev.slice(5))+'月</div><div class="on">'+Number(d.month.slice(5))+'月</div><div onclick="S.month=\''+d.next+'\';go(\'money\')">'+Number(d.next.slice(5))+'月 ›</div></div>';
+  h+='<div class="card c-unpaid"><h2>未入金 <small>'+d.unpaid.length+'件・'+yen(d.unpaidYen)+'（全部の月）</small></h2>'+(d.unpaid.length?d.unpaid.map(function(p){return '<div class="row cust" onclick="openCust(\''+idq(p.cid)+'\')"><div style="display:flex;justify-content:space-between;gap:6px"><div>'+esc(p.name)+' 様<br><span class="muted">'+esc(p.month+(p.due?'・期限 '+p.due:'')+(p.note?'・'+p.note:''))+'</span></div><div style="text-align:right;white-space:nowrap"><b>'+yen(p.amount)+'</b><br>'+(p.over?'<span class="tag red">期限すぎ</span>':'<span class="tag yel">未</span>')+'</div></div></div>';}).join(''):'<div class="muted">ありません</div>')+oldLink(d,'入金済にする・支払いリンクは今の管理画面で ›')+'</div>';
+  var pct=d.withUnpaid?Math.round(d.paid/d.withUnpaid*100):100;
+  h+='<div class="card"><h2>'+Number(d.month.slice(5))+'月の売上 <small>入金済み（入金日の月）</small></h2><div class="big">'+yen(d.paid)+'</div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="muted" style="margin-top:4px">この月の未入金も入ると '+yen(d.withUnpaid)+'</div>'+
+    d.byPlan.map(function(x){return '<div class="row"><span>'+esc(x.name)+'</span><b>'+yen(x.yen)+'</b></div>';}).join('')+'</div>';
+  h+='<div class="card"><h2>月ごと</h2>'+d.months.map(function(x){return '<div class="row"><span>'+esc(x.month)+'</span><b>'+yen(x.yen)+'</b></div>';}).join('')+'</div>';
+  $('view').innerHTML=h;}
+
+/* ④ その他 */
+function vOther(d){head('その他','ときどき使うもの');vc('other');var u=d.oldAdmin;
+  function it(icon,label,right){return u?'<a class="row" href="'+esc(u)+'" target="_blank" rel="noopener"><span>'+icon+' '+label+'</span><span class="muted">'+(right||'')+' ›</span></a>':'<div class="row"><span>'+icon+' '+label+'</span><span class="muted">'+(right||'')+'</span></div>';}
+  $('view').innerHTML='<div class="card menu">'+it(ic('add'),'新しいお客様を登録')+it(ic('doc'),'契約を追加')+it(ic('cal'),'カレンダー（月・週）')+it(ic('book'),'お客様の代わりに予約')+it(ic('inbox'),'新規申込み（確認待ち）',d.apps+'件')+it(ic('rule'),'規約・ルール早見表')+it(ic('link'),'お客様用リンクをコピー')+
+    '<a class="row" href="'+esc(d.sheet)+'" target="_blank" rel="noopener"><span>'+ic('sheet')+' 管理シートを開く</span><span class="muted">›</span></a>'+
+    (GAS?'<a class="row" href="javascript:void 0" target="_self" onclick="openPair();return false"><span>'+ic('link')+' この端末を上部表示なしで使う</span><span class="muted">›</span></a>':'<a class="row" href="javascript:void 0" target="_self" onclick="unpairMe();return false"><span>'+ic('link')+' この端末の登録を解除</span><span class="muted">›</span></a>')+'</div>'+
+    '<div class="note">'+(u?'ここの項目は、今の管理画面（新しいタブ）で開きます。':'今の管理画面のURLが未設定です（スクリプト プロパティ OLD_ADMIN_URL）。')+'<br>この試作は見るだけです。書き込みはしません。</div>';}
+
+function openSheet(h){$('sheetIn').innerHTML=h+'<div style="text-align:center;margin-top:12px"><button class="btn sec" onclick="closeSheet()">閉じる</button></div>';$('sheet').classList.add('on');}
+function closeSheet(){$('sheet').classList.remove('on');}
+/* r5：パソコン幅⇔スマホ幅をまたいだら、お客様1人の画面だけ並べ直す（ほかはCSSだけで切りかわる） */
+(function(){if(!window.matchMedia)return;var mq=window.matchMedia('(min-width:960px)');var f=function(){if(S.tab==='cust'&&S.cust&&S.data.cust&&$('view').className.indexOf('v-cust')>=0)vCust(S.data.cust);};
+  if(mq.addEventListener)mq.addEventListener('change',f);else if(mq.addListener)mq.addListener(f);})();
+/* r4：URLの最後に ?tab=cust / money / other を付けると、そのタブから開く（ホーム画面にタブごとのリンクを置ける）
+   r5：?tab=cust&cid=お客様ID で、そのお客様の画面から開く */
+(function(){var start=function(t,cid){if(t==='cust'&&cid&&/^[\w-]+$/.test(cid)){openCust(cid);return;}go(['today','cust','money','other'].indexOf(t)>=0?t:'today');};
+  if(GAS){try{google.script.url.getLocation(function(l){var p=(l&&l.parameter)||{};start(p.tab,p.cid);});}catch(e){start('today');}return;}
+  var p={};location.search.replace(/^\?/,'').split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0){try{p[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1));}catch(e){}}});
+  var m=location.hash.match(/pair=([A-Za-z0-9-]+)/);
+  if(m){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}pairDo(m[1]);return;}   /* 連携コードはアドレス欄からすぐ消す */
+  if(tokGet()){start(p.tab,p.cid);return;}
+  idbGet(function(v){if(v){try{localStorage.setItem(TK,v);}catch(e){}start(p.tab,p.cid);}else lockScreen('');});})();
+</script>
+</body></html>
