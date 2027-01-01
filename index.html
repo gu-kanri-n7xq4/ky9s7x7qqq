@@ -96,6 +96,38 @@ body.stale a[href^="https://script.google.com/"]{pointer-events:none;opacity:.45
 .old{display:block;text-align:center;margin-top:10px;font-size:12.5px;color:var(--gold2);text-decoration:none;letter-spacing:.04em}
 .old::after{content:"";display:block;width:120px;height:1px;margin:6px auto 0;background:var(--hair)}
 .ctable{display:none}
+/* r9（2027-01-02）：予約カレンダー（見るだけ）。色：承認済＝緑／承認待ち＝金／キャンセル＝灰色で薄く・取り消し線 */
+.bctl{display:flex;gap:8px;margin-bottom:12px;align-items:center}
+.bctl .tabs{margin:0;flex:1}
+.bctl .tabs div{padding:8px 0;min-height:38px}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.calg .wh{text-align:center;font-size:11px;color:var(--muted);letter-spacing:.1em;padding:2px 0 4px}
+.calg .wh.su,.calg .cd.su .dn{color:#e5a192}.calg .wh.sa,.calg .cd.sa .dn{color:#a9bfe0}
+.calg .cd{background:var(--field);border:1px solid var(--line2);border-radius:9px;min-height:66px;padding:3px 3px 4px;cursor:pointer;overflow:hidden}
+.calg .cd.out{opacity:.38}
+.calg .cd.td{border-color:var(--gold);box-shadow:0 0 0 1px rgba(212,175,55,.45) inset}
+.calg .dn{font-family:var(--serif);font-size:12px;font-weight:700;color:var(--ink2);padding:0 2px}
+.calg .cd.td .dn{color:var(--gold2)}
+.bk{display:block;font-size:10px;line-height:1.35;border-radius:6px;padding:1px 4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;border:1px solid transparent}
+.bk b{font-variant-numeric:tabular-nums;font-weight:700}
+.bk.ok{background:var(--grnbg);border-color:var(--grnln);color:var(--ink)}
+.bk.w{background:rgba(212,175,55,.18);border-color:rgba(212,175,55,.55);color:#f3dc94}
+.bk.x{background:#13110e;border-color:rgba(180,169,143,.18);color:var(--muted2);text-decoration:line-through;opacity:.55}
+.bk .pcn,.bk .pcg{display:none}
+.bk .spn{display:block;overflow:hidden;text-overflow:ellipsis}   /* スマホ：時間と名字を2行に */
+.bk{padding:1px 3px;font-size:9.5px;letter-spacing:-.02em}
+.bk b{display:block}
+.calg .more{font-size:10px;color:var(--muted);padding:1px 3px}
+.legend .lok{background:var(--grnbg);border-color:var(--grnln)}.legend .lw2{background:rgba(212,175,55,.18);border-color:rgba(212,175,55,.55)}.legend .lx{background:#13110e;border-color:rgba(180,169,143,.3)}
+.bday{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--gold2);letter-spacing:.06em;padding:12px 0 4px;border-top:1px solid var(--line2)}
+.bday:first-of-type{border-top:none;padding-top:2px}.bday.td::after{content:"今日";font-family:var(--sans);font-size:10.5px;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--gg);color:#0b0a08}
+.brow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 2px;border-top:1px solid var(--line2);cursor:pointer;font-size:14px}
+.bday+.brow{border-top:none}
+.brow.x{opacity:.5}.brow.x .bn{text-decoration:line-through}
+.brow .bt{font-variant-numeric:tabular-nums;font-weight:700;margin-right:8px}
+.brow .tags{text-align:right;flex-shrink:0}
+.brow .tag{margin:2px 0 2px 4px}
+.bsw{font-size:12px;color:var(--muted);cursor:pointer;white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:6px 10px;background:var(--card)}
 .cam{color:var(--gold);font-size:12px;margin-right:2px}
 a{color:var(--gold2)}
 /* r5（12/29）：パソコン（横幅960px以上）。スマホの並びは上のまま */
@@ -150,6 +182,16 @@ a{color:var(--gold2)}
   table.wk td{height:64px;padding:7px 8px}
   table.wk td.d{white-space:nowrap}
   td .p{font-size:11px}td .a{font-size:13px}
+  .v-book .card{margin-bottom:16px}
+  .v-book .bctl{max-width:760px}
+  .calg{gap:6px}
+  .calg .wh{font-size:12.5px}
+  .calg .cd{min-height:112px;padding:6px 6px 8px;border-radius:12px}
+  .calg .dn{font-size:14px}
+  .bk{font-size:12px;padding:3px 7px;margin-top:4px}
+  .bk .pcn{display:inline}.bk .pcg{display:block;font-size:10.5px;opacity:.75;overflow:hidden;text-overflow:ellipsis}.bk .spn{display:none}.bk b{display:inline}.bk{letter-spacing:0}
+  .calg .more{font-size:12px}
+  .v-book .c-week{max-width:900px}
   .sheet{align-items:center}
   .sheet .in{max-width:600px;border-radius:18px;margin-left:232px;border:1px solid rgba(212,175,55,.5)}
 }
@@ -160,7 +202,7 @@ a{color:var(--gold2)}
 <div class="nav" id="nav"></div>
 <div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="in" id="sheetIn"></div></div>
 <script>
-var S={tab:'today',cust:null,custTab:'plan',end:'',month:'',filter:'all',q:'',data:{}};
+var S={tab:'today',cust:null,custTab:'plan',end:'',month:'',filter:'all',q:'',data:{},bview:'month',bmonth:'',bweek:'',bcx:true,from:''};   /* r9：b〜＝予約カレンダー（表示・月・週の日曜・キャンセルを出すか）。from＝お客様の画面をどこから開いたか */
 /* r7（2026-12-31）：同じ画面を2か所で使う。GAS＝Googleログインの今のURL（上部表示あり）／それ以外＝GitHub Pages の新しい画面（上部表示なし）
    新しい画面は、データを「アクセス：全員」のデプロイの doPost から受け取る。登録した端末の合いかぎ（この端末の localStorage と IndexedDB）を毎回つける */
 var GAS=!!(window.google&&google.script&&google.script.run);
@@ -228,8 +270,8 @@ function ic(k,cls){return '<svg class="ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 2
 function actHtml(t){return esc(t).replace(/📷 ?/g,ic('cam','cam'));}   /* サーバーの「📷」は写真ありの印。画面では金のカメラの線アイコンにする */
 function isPC(){return !!(window.matchMedia&&window.matchMedia('(min-width:960px)').matches);}
 function vc(n){$('view').className='wrap v-'+n;}   /* r5：画面ごとの並べ方（パソコン用のCSS） */
-function head(t,s,back){$('ttl').textContent=t;$('sub').textContent=(s||'')+(STALE?'・'+STALE:'');$('back').style.display=back?'block':'none';}
-function nav(){var t=[['today','今日'],['cust','お客様'],['money','お金'],['other','その他']];
+function head(t,s,back){$('ttl').textContent=t;$('sub').textContent=(s||'')+(STALE?'・'+STALE:'');$('back').style.display=back?'block':'none';$('back').textContent=S.from==='book'?'‹ 予約':'‹ 一覧';}
+function nav(){var t=[['today','今日'],['book','予約'],['cust','お客様'],['money','お金'],['other','その他']];   /* r9：「予約」を今日の次に */
   $('nav').innerHTML=t.map(function(x){return '<div class="'+(S.tab===x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')"><i>'+ic(x[0])+'</i>'+x[1]+'</div>';}).join('');}
 /* r8：読み込みを速く見せる。①前回のデータ（サーバーのキャッシュ 'peek'／新しい画面は端末の保存も。どちらも登録・本人の確認が通ってから）があればすぐ出し、見出しに「更新中…」
    ②同時に、今までどおり最新を読み直し（mode ''）、届いたら差しかえる（中身が同じなら描き直さない）
@@ -259,15 +301,16 @@ function load(fn,args,done,bg){args=(args||[]).slice();var seq=++LSEQ,key=fn+'|'
 /* r8b（レビュー中1）：「更新中…」と、今の管理画面リンクを押せなくする印は body に付ける（画面の描き直し・下から出る案内でも外れない） */
 function setStale(txt){STALE=txt||'';var s=$('sub');s.textContent=s.textContent.replace(/・(更新中…|前回のデータ).*$/,'')+(STALE?'・'+STALE:'');document.body.classList.toggle('stale',!!STALE);}
 /* r8：最初に1画面読めたら、ほかのタブ（今日・お客様・お金）のデータもうしろで1回だけ読んでおく（次にタブを押したとき、すぐ出るように） */
-function prefetch(fn){if(PRE)return;PRE=true;[['v2Today',[]],['v2Customers',[]],['v2Money',['']]].forEach(function(x){if(x[0]===fn)return;
+function prefetch(fn){if(PRE)return;PRE=true;[['v2Today',[]],['v2Book',['']],['v2Customers',[]],['v2Money',['']]].forEach(function(x){if(x[0]===fn)return;
   call(x[0],x[1].concat(['']),function(d){ckPut(x[0]+'|'+JSON.stringify(x[1]),d);},function(){});});}
 /* r8：ほかのタブから戻ってきたら、今の画面を最新に読み直す（30秒以上はなれていたとき・今の管理画面を開いたあとは必ず） */
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://script.google.com/"]');if(a)LEFT=true;},true);   /* r8b（レビュー中3）：今の管理画面を開いたら、戻ったときに必ず読み直す */
 document.addEventListener('visibilitychange',function(){if(document.hidden){HID=Date.now();return;}
   if(HID&&(LEFT||Date.now()-HID>30000)&&CUR&&$('view').className.indexOf('v-lock')<0&&!$('view').querySelector('.load')){LEFT=false;load(CUR.fn,CUR.args,CUR.done,true);}HID=0;});
 function oldLink(d,label){return d&&d.oldAdmin?'<a class="old" href="'+esc(d.oldAdmin)+'" target="_blank" rel="noopener">'+esc(label||'変更は今の管理画面で ›')+'</a>':'<div class="note">'+(GAS?'（今の管理画面のURLが未設定です）':'変更は、Googleログインの管理画面（今までのURL）から行います。')+'</div>';}
-function go(t){S.tab=t;S.cust=null;nav();
+function go(t){S.tab=t;S.cust=null;S.from='';nav();
   if(t==='today')load('v2Today',[],vToday);
+  if(t==='book')load('v2Book',[S.bmonth],vBook);
   if(t==='cust')load('v2Customers',[],vList);
   if(t==='money')load('v2Money',[S.month],vMoney);
   if(t==='other')load('v2Other',[],vOther);}
@@ -320,10 +363,10 @@ function renderListBody(){var d=S.data.list,f=S.filter,q=S.q;
       '<td>'+(c.today?esc(c.today):'<span class="muted">なし</span>')+'</td><td class="nw">'+rec(c)+'</td>'+
       '<td class="nw">'+(c.unpaid?'<span class="tag red">未入金</span>':'<span class="tag grn">OK</span>')+'</td></tr>';}).join('')+'</table></div>':'';
   $('lb').innerHTML='<div class="clist">'+mob+'</div>'+pc;}
-function goList(){go('cust');}
+function goList(){if(S.from==='book'){go('book');return;}go('cust');}   /* r9：予約カレンダーから開いたお客様は、予約に戻る */
 
 /* ② お客様 1人 */
-function openCust(cid){S.tab='cust';S.cust=cid;S.end='';S.custTab='plan';nav();load('v2Customer',[cid,''],vCust);}
+function openCust(cid,from){S.from=from||'';S.tab='cust';S.cust=cid;S.end='';S.custTab='plan';nav();load('v2Customer',[cid,''],vCust);}
 function shiftWeek(n){var d=S.data.cust;var t=new Date(d.week.end+'T00:00:00');t.setDate(t.getDate()+n*7);
   var y=t.getFullYear(),m=('0'+(t.getMonth()+1)).slice(-2),dd=('0'+t.getDate()).slice(-2);S.end=y+'-'+m+'-'+dd;load('v2Customer',[S.cust,S.end],vCust);}
 function vCust(d){S.data.cust=d;head(d.name+' 様',d.plan+'・'+d.payLine,true);vc('cust');
@@ -373,6 +416,62 @@ function vMoney(d){S.data.money=d;S.month=d.month;head('お金',d.label);vc('mon
   h+='<div class="card"><h2>月ごと</h2>'+d.months.map(function(x){return '<div class="row"><span>'+esc(x.month)+'</span><b>'+yen(x.yen)+'</b></div>';}).join('')+'</div>';
   $('view').innerHTML=h;}
 
+/* ⑤ 予約（r9・2027-01-02）：月のカレンダーと週の一覧。見るだけ（承認・変更・キャンセルは今の管理画面で） */
+function ymdAdd(ymd,n){var t=new Date(Date.UTC(+ymd.slice(0,4),+ymd.slice(5,7)-1,+ymd.slice(8,10)+n));return t.getUTCFullYear()+'-'+('0'+(t.getUTCMonth()+1)).slice(-2)+'-'+('0'+t.getUTCDate()).slice(-2);}
+function ymdWd(ymd){return new Date(Date.UTC(+ymd.slice(0,4),+ymd.slice(5,7)-1,+ymd.slice(8,10))).getUTCDay();}
+function ymdSun(ymd){return ymdAdd(ymd,-ymdWd(ymd));}
+var WD=['日','月','火','水','木','金','土'];
+function bMd(ymd){return Number(ymd.slice(5,7))+'/'+Number(ymd.slice(8,10))+'（'+WD[ymdWd(ymd)]+'）';}
+function bSur(n){return String(n||'—').split(/[\s　]+/)[0]||'—';}
+function bTag(b){return '<span class="tag '+(b.grp==='w'?'yel':b.grp==='x'?'gry':'grn')+'">'+esc(b.label)+'</span>';}
+function bItems(){var d=S.data.book;return d.items.map(function(b,i){b.i=i;return b;}).filter(function(b){return S.bcx||b.grp!=='x';});}
+function vBook(d){S.data.book=d;S.bmonth=d.month===d.today.slice(0,7)?'':d.month;vc('book');   /* レビュー低4：今月はうしろ読みと同じキー（''）のまま */
+  if(!S.bweek||S.bweek<d.from||ymdAdd(S.bweek,6)>d.to)S.bweek=ymdSun(d.today.slice(0,7)===d.month?d.today:d.month+'-01');
+  var inM=d.items.filter(function(b){return b.ymd.slice(0,7)===d.month&&!b.test;}),nW=inM.filter(function(b){return b.grp==='w';}).length,nO=inM.filter(function(b){return b.grp==='ok';}).length;   /* レビュー低2：件数はテストを外す */
+  var wk=S.bview==='week';
+  head('予約',wk?bMd(S.bweek).replace(/（.*/,'')+'〜'+bMd(ymdAdd(S.bweek,6)).replace(/（.*/,''):d.label+'・予約 '+(nO+nW)+'件'+(nW?'（承認待ち '+nW+'件）':''));
+  var h='<div class="bctl"><div class="tabs"><div class="'+(wk?'':'on')+'" onclick="bView(\'month\')">月</div><div class="'+(wk?'on':'')+'" onclick="bView(\'week\')">週の一覧</div></div>'+
+    '<span class="bsw" onclick="S.bcx=!S.bcx;vBook(S.data.book)">キャンセル：'+(S.bcx?'薄く表示':'かくす')+'</span></div>'+
+    '<div class="tabs"><div onclick="bMove(-1)">‹ 前へ</div><div onclick="bMove(0)">'+(wk?'今週':'今月')+'</div><div onclick="bMove(1)">次へ ›</div></div>';
+  h+=wk?bWeek(d):bMonth(d);
+  h+='<div class="legend"><span class="lok"></span>承認済・予約済<span class="lw2"></span>承認待ち<span class="lx"></span>キャンセル</div>'+
+    '<div class="muted" style="margin-top:6px">予約を押すと、くわしい内容とお客様の画面へのリンクが出ます。この画面は見るだけです。</div>';
+  $('view').innerHTML=h;}
+function bMonth(d){var L=bItems(),by={};L.forEach(function(b){(by[b.ymd]=by[b.ymd]||[]).push(b);});
+  var h='<div class="card c-cal"><h2>'+esc(d.label)+' <small>日を押すとその日の一覧</small></h2><div class="calg">'+WD.map(function(w,i){return '<div class="wh'+(i===0?' su':i===6?' sa':'')+'">'+w+'</div>';}).join('');
+  for(var y=d.from;y<=d.to;y=ymdAdd(y,1)){var a=by[y]||[],w=ymdWd(y),max=isPC()?5:3;
+    h+='<div class="cd'+(y.slice(0,7)!==d.month?' out':'')+(y===d.today?' td':'')+(w===0?' su':w===6?' sa':'')+'" onclick="bDay(\''+idq(y)+'\')"><div class="dn">'+Number(y.slice(8,10))+'</div>'+
+      a.slice(0,max).map(function(b){return '<span class="bk '+b.grp+'" title="'+esc(b.time+' '+(b.name||'')+'（'+b.label+'）')+'" onclick="event.stopPropagation();bOpen('+b.i+')"><b>'+esc(b.time.slice(0,5))+'</b> <span class="spn">'+esc(bSur(b.name))+'</span><span class="pcn">'+esc(b.name||'—')+'</span><span class="pcg">'+(b.online?'オンライン':esc(b.gym||'対面'))+'</span></span>';}).join('')+
+      (a.length>max?'<div class="more">ほか'+(a.length-max)+'件</div>':'')+'</div>';}
+  return h+'</div></div>';}
+function bRow(b){return '<div class="brow'+(b.grp==='x'?' x':'')+'" onclick="bOpen('+b.i+')"><div><span class="bt">'+esc(b.time)+'</span><span class="bn">'+esc(b.name||'—')+' 様</span><br><span class="muted">'+esc((b.online?'オンライン':'対面')+(b.gym?'・'+b.gym:'')+(b.online?'（'+b.kind+'）':''))+'</span></div>'+
+  '<div class="tags">'+bTag(b)+(b.gymState?'<span class="tag '+(b.gymState==='ジム確定'?'grn':b.gymState==='ジム取れず'?'red':'yel')+'">'+esc(b.gymState)+'</span>':'')+(b.test?'<span class="tag">テスト</span>':'')+'</div></div>';}
+function bWeek(d){var L=bItems(),h='<div class="card c-week"><h2>'+esc(bMd(S.bweek)+'〜'+bMd(ymdAdd(S.bweek,6)))+' <small>'+L.filter(function(b){return b.ymd>=S.bweek&&b.ymd<=ymdAdd(S.bweek,6)&&b.grp!=='x';}).length+'件</small></h2>';
+  for(var i=0;i<7;i++){var y=ymdAdd(S.bweek,i),a=L.filter(function(b){return b.ymd===y;});
+    h+='<div class="bday'+(y===d.today?' td':'')+'">'+esc(bMd(y))+'</div>'+(a.length?a.map(bRow).join(''):'<div class="muted" style="padding:2px 2px 8px">予約なし</div>');}
+  return h+'</div>';}
+function bView(v){var d=S.data.book;if(!d)return;S.bview=v;
+  if(v==='month'){var wk=S.bweek||ymdSun(d.today),we=ymdAdd(wk,6),m=d.month;   /* レビュー中1：今の月に1日でもかかる週なら、月はそのまま */
+    if(!(we.slice(0,7)>=d.month&&wk.slice(0,7)<=d.month))m=(wk<=d.today&&d.today<=we?d.today:ymdAdd(wk,3)).slice(0,7);
+    if(m!==d.month){S.bmonth=m===d.today.slice(0,7)?'':m;load('v2Book',[S.bmonth],vBook);return;}}
+  else if(!S.bweek||S.bweek<d.from||ymdAdd(S.bweek,6)>d.to)S.bweek=ymdSun(d.today.slice(0,7)===d.month?d.today:d.month+'-01');
+  vBook(d);}
+function bMove(n){var d=S.data.book;if(!d)return;
+  if(S.bview==='week'){S.bweek=n?ymdAdd(S.bweek,7*n):ymdSun(d.today);
+    if(S.bweek>=d.from&&ymdAdd(S.bweek,6)<=d.to){vBook(d);return;}
+    S.bmonth=S.bweek.slice(0,7)===d.today.slice(0,7)?'':S.bweek.slice(0,7);load('v2Book',[S.bmonth],vBook);return;}
+  S.bmonth=n<0?d.prev:n>0?d.next:'';if(S.bmonth===d.today.slice(0,7))S.bmonth='';S.bweek='';load('v2Book',[S.bmonth],vBook);}
+function bDay(y){var a=bItems().filter(function(b){return b.ymd===y;});
+  openSheet('<h2 style="font-size:16px;margin-bottom:6px">'+esc(bMd(y))+'の予約</h2>'+(a.length?a.map(bRow).join(''):'<div class="muted">予約はありません</div>'));}
+function bOpen(i){var d=S.data.book,b=d&&d.items[i];if(!b)return;
+  var r=function(k,v){return v?'<div class="row"><span class="muted">'+k+'</span><span>'+v+'</span></div>':'';};
+  openSheet('<h2 style="font-size:16px;margin-bottom:4px">'+esc(b.name||'—')+' 様'+(b.test?' <span class="tag">テスト</span>':'')+'</h2><div style="margin-bottom:6px">'+bTag(b)+'</div>'+
+    r('日時',esc(bMd(b.ymd)+' '+b.time))+r('種類',esc(b.kind))+r('場所',esc(b.online?'オンライン':'対面'))+r('ジム',esc(b.gym))+
+    r('ジム手配',b.gymState?'<span class="tag '+(b.gymState==='ジム確定'?'grn':b.gymState==='ジム取れず'?'red':'yel')+'">'+esc(b.gymState)+'</span>':'')+
+    r('状態',esc(b.state))+r('承認',esc(b.appr))+r('登録した人',esc(b.by))+
+    (b.cid?'<button class="btn" style="display:block;width:100%;margin-top:12px;padding:12px" onclick="closeSheet();openCust(\''+idq(b.cid)+'\',\'book\')">お客様の画面へ ›</button>':'')+
+    oldLink(d,'承認・変更・キャンセルは今の管理画面で ›'));}
+
 /* ④ その他 */
 function vOther(d){head('その他','ときどき使うもの');vc('other');var u=d.oldAdmin;
   function it(icon,label,right){return u?'<a class="row" href="'+esc(u)+'" target="_blank" rel="noopener"><span>'+icon+' '+label+'</span><span class="muted">'+(right||'')+' ›</span></a>':'<div class="row"><span>'+icon+' '+label+'</span><span class="muted">'+(right||'')+'</span></div>';}
@@ -384,11 +483,11 @@ function vOther(d){head('その他','ときどき使うもの');vc('other');var 
 function openSheet(h){$('sheetIn').innerHTML=h+'<div style="text-align:center;margin-top:12px"><button class="btn sec" onclick="closeSheet()">閉じる</button></div>';$('sheet').classList.add('on');}
 function closeSheet(){$('sheet').classList.remove('on');}
 /* r5：パソコン幅⇔スマホ幅をまたいだら、お客様1人の画面だけ並べ直す（ほかはCSSだけで切りかわる） */
-(function(){if(!window.matchMedia)return;var mq=window.matchMedia('(min-width:960px)');var f=function(){if(S.tab==='cust'&&S.cust&&S.data.cust&&$('view').className.indexOf('v-cust')>=0)vCust(S.data.cust);};
+(function(){if(!window.matchMedia)return;var mq=window.matchMedia('(min-width:960px)');var f=function(){if(S.tab==='cust'&&S.cust&&S.data.cust&&$('view').className.indexOf('v-cust')>=0)vCust(S.data.cust);if(S.tab==='book'&&S.data.book&&$('view').className.indexOf('v-book')>=0)vBook(S.data.book);};   /* r9：予約も（1マスの件数） */
   if(mq.addEventListener)mq.addEventListener('change',f);else if(mq.addListener)mq.addListener(f);})();
-/* r4：URLの最後に ?tab=cust / money / other を付けると、そのタブから開く（ホーム画面にタブごとのリンクを置ける）
+/* r4：URLの最後に ?tab=cust / money / other（r9：book＝予約）を付けると、そのタブから開く（ホーム画面にタブごとのリンクを置ける）
    r5：?tab=cust&cid=お客様ID で、そのお客様の画面から開く */
-(function(){var start=function(t,cid){if(t==='cust'&&cid&&/^[\w-]+$/.test(cid)){openCust(cid);return;}go(['today','cust','money','other'].indexOf(t)>=0?t:'today');};
+(function(){var start=function(t,cid){if(t==='cust'&&cid&&/^[\w-]+$/.test(cid)){openCust(cid);return;}go(['today','book','cust','money','other'].indexOf(t)>=0?t:'today');};
   if(GAS){try{google.script.url.getLocation(function(l){var p=(l&&l.parameter)||{};start(p.tab,p.cid);});}catch(e){start('today');}return;}
   var p={};location.search.replace(/^\?/,'').split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0){try{p[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1));}catch(e){}}});
   var m=location.hash.match(/pair=([A-Za-z0-9-]+)/);
