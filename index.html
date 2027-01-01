@@ -84,6 +84,7 @@ td.wt{background:none;text-align:center;font-size:11px;cursor:default;color:var(
 .menu .row:hover{color:var(--gold2)}
 .note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.7}
 .err{color:#ff8f80;padding:20px;font-size:14px}
+body.stale a[href^="https://script.google.com/"]{pointer-events:none;opacity:.45}   /* r8：前回のデータを出している間は、今の管理画面へのリンクを押せない（下から出る案内の中も） */
 .load{color:var(--muted);padding:40px;text-align:center;font-size:13px;letter-spacing:.2em}
 .load::before{content:"";display:block;width:42px;height:42px;margin:0 auto 14px;border-radius:50%;border:2px solid rgba(212,175,55,.2);border-top-color:var(--gold);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -166,14 +167,24 @@ var GAS=!!(window.google&&google.script&&google.script.run);
 var API_URL='https://script.google.com/macros/s/AKfycbx9HlQdlg48voRIbf4SNlXTM_LF1_mMRERExEB9ef4jIIEvvTKs5KsExfNeFDUIRQW9/exec';
 var TK='gu_admin_tok';
 function tokGet(){try{return localStorage.getItem(TK)||'';}catch(e){return '';}}
-function tokSet(t){try{if(t)localStorage.setItem(TK,t);else localStorage.removeItem(TK);}catch(e){}idbSet(t);}
+function tokSet(t){if(!t||t!==tokGet())ckClear();try{if(t)localStorage.setItem(TK,t);else localStorage.removeItem(TK);}catch(e){}idbSet(t);}   /* r8：登録が変わる・解除・切れたときは、端末にとっておいた画面データも消す */
+/* r8（2027-01-01）：前回の画面データを、登録した端末の localStorage に24時間だけとっておき、開いたらすぐ出す（そのあと最新に差しかえる）。
+   Googleログインの今のURL（GAS）では端末に保存しない（サーバーのキャッシュだけ）。合いかぎがない・未登録・解除・登録切れ・止めているときは出さずに消す */
+var CK='gu_admin_cache',CK_TTL=24*3600*1000,CK_MAX=30;
+function ckAll(){try{return JSON.parse(localStorage.getItem(CK)||'{}')||{};}catch(e){return {};}}
+function ckSave(a){try{localStorage.setItem(CK,JSON.stringify(a));}catch(e){ckClear();}}
+function ckClear(){try{localStorage.removeItem(CK);}catch(e){}}
+function ckPrune(a){var now=Date.now(),day=new Date().toDateString(),ks=Object.keys(a).filter(function(k){var e=a[k];if(!e||!e.t||now-e.t>CK_TTL||now<e.t-60000||new Date(e.t).toDateString()!==day){delete a[k];return false;}return true;});   /* r8b：前の日のデータは出さない */
+  ks.sort(function(x,y){return a[y].t-a[x].t;}).slice(CK_MAX).forEach(function(k){delete a[k];});return a;}
+function ckGet(k){if(GAS||!tokGet())return null;var a=ckAll(),n=Object.keys(a).length;ckPrune(a);if(Object.keys(a).length!==n)ckSave(a);return a[k]||null;}
+function ckPut(k,d){if(GAS||!tokGet())return;var a=ckAll();a[k]={t:Date.now(),at:(d&&d._at)||Date.now(),d:d};ckSave(ckPrune(a));}   /* r8b（レビュー低3）：消す判断は端末の時計、表示はサーバーの時刻 */
 function idbOpen(cb){try{var r=indexedDB.open('gu-admin',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv');};r.onsuccess=function(){cb(r.result);};r.onerror=function(){cb(null);};}catch(e){cb(null);}}
 function idbSet(t){idbOpen(function(db){if(!db)return;try{var st=db.transaction('kv','readwrite').objectStore('kv');if(t)st.put(t,'tok');else st.delete('tok');}catch(e){}});}
 function idbGet(cb){idbOpen(function(db){if(!db)return cb('');try{var q=db.transaction('kv','readonly').objectStore('kv').get('tok');q.onsuccess=function(){cb(q.result||'');};q.onerror=function(){cb('');};}catch(e){cb('');}});}
 function api(body){return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),credentials:'omit',cache:'no-store',redirect:'follow'}).then(function(r){return r.json();});}
-function apiMsg(x){var e=x&&x.error;return e==='locked'?'まちがいが続いたため、15分ほど止めています':e==='off'?'いまは止めています':e==='run'?((x&&x.msg)||'エラー'):'エラー';}
+function apiMsg(x){var e=x&&x.error;if(e==='off')ckClear();return e==='locked'?'まちがいが続いたため、15分ほど止めています':e==='off'?'いまは止めています':e==='run'?((x&&x.msg)||'エラー'):'エラー';}
 function devName(){var u=navigator.userAgent;return (/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Macintosh/.test(u)?'Mac':/Windows/.test(u)?'Windows':'端末')+(navigator.standalone?'（ホーム画面）':'');}
-function lockScreen(msg){head('この端末は未登録です','はじめに1回だけ登録します');vc('lock');$('nav').innerHTML='';
+function lockScreen(msg){LSEQ++;ckClear();setStale('');closeSheet();head('この端末は未登録です','はじめに1回だけ登録します');vc('lock');$('nav').innerHTML='';
   $('view').innerHTML='<div class="card"><h2>この端末を登録</h2><div class="muted" style="line-height:1.9">Googleログインの管理画面（今までのURL）を開いて、「その他」→「この端末を上部表示なしで使う」に出る連携コード（10分・1回だけ）を入れてください。</div>'+
     (msg?'<div class="err" style="padding:12px 0 0">'+esc(msg)+'</div>':'')+
     '<input id="pcode" class="pcode" style="margin-top:14px" placeholder="xxxx-xxxx-xxxx" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="latin">'+
@@ -217,13 +228,43 @@ function ic(k,cls){return '<svg class="ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 2
 function actHtml(t){return esc(t).replace(/📷 ?/g,ic('cam','cam'));}   /* サーバーの「📷」は写真ありの印。画面では金のカメラの線アイコンにする */
 function isPC(){return !!(window.matchMedia&&window.matchMedia('(min-width:960px)').matches);}
 function vc(n){$('view').className='wrap v-'+n;}   /* r5：画面ごとの並べ方（パソコン用のCSS） */
-function head(t,s,back){$('ttl').textContent=t;$('sub').textContent=s||'';$('back').style.display=back?'block':'none';}
+function head(t,s,back){$('ttl').textContent=t;$('sub').textContent=(s||'')+(STALE?'・'+STALE:'');$('back').style.display=back?'block':'none';}
 function nav(){var t=[['today','今日'],['cust','お客様'],['money','お金'],['other','その他']];
   $('nav').innerHTML=t.map(function(x){return '<div class="'+(S.tab===x[0]?'on':'')+'" onclick="go(\''+x[0]+'\')"><i>'+ic(x[0])+'</i>'+x[1]+'</div>';}).join('');}
-function load(fn,args,done){$('view').className='wrap';$('view').innerHTML='<div class="load">読み込み中…</div>';
-  var ok=function(d){done(d);window.scrollTo(0,0);},ng=function(m){$('view').innerHTML='<div class="err">読み込めませんでした：'+esc(m)+'</div>';};
-  if(GAS){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){ng(e&&e.message);});r[fn].apply(r,args||[]);return;}
-  api({a:'call',fn:fn,args:args||[],t:tokGet()}).then(function(x){if(x&&x.ok)return ok(x.data);if(x&&x.error==='auth'){tokSet('');return lockScreen('この端末の登録が切れています。もう一度登録してください。');}ng(apiMsg(x));}).catch(function(){ng('通信できませんでした');});}
+/* r8：読み込みを速く見せる。①前回のデータ（サーバーのキャッシュ 'peek'／新しい画面は端末の保存も。どちらも登録・本人の確認が通ってから）があればすぐ出し、見出しに「更新中…」
+   ②同時に、今までどおり最新を読み直し（mode ''）、届いたら差しかえる（中身が同じなら描き直さない）
+   前回のデータを出している間は、今の管理画面へのリンクは押せない（.stale）。別の画面に移ったら、前の読み込みの結果は使わない */
+var LSEQ=0,CUR=null,HID=0,PRE=false,STALE='',LEFT=false;
+function call(fn,args,cb,ng){
+  if(GAS){var r=google.script.run.withSuccessHandler(function(d){cb(d);}).withFailureHandler(function(e){ng(e&&e.message);});r[fn].apply(r,args);return;}
+  api({a:'call',fn:fn,args:args,t:tokGet()}).then(function(x){if(x&&x.ok)return cb(x.data);if(x&&x.error==='auth'){tokSet('');return lockScreen('この端末の登録が切れています。もう一度登録してください。');}ng(apiMsg(x),x&&x.error==='off');}).catch(function(){ng('通信できませんでした');});}
+function ago(t){var m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?'1分以内':m<60?m+'分前':m<1440?Math.floor(m/60)+'時間前':Math.floor(m/1440)+'日前';}
+function dj(d){return JSON.stringify(d,function(k,v){return k==='_at'||k==='_c'?undefined:v;});}
+function load(fn,args,done,bg){args=(args||[]).slice();var seq=++LSEQ,key=fn+'|'+JSON.stringify(args),fresh=false,shownAt=0,shownJ=bg&&CUR?CUR.j:'';
+  var me=CUR={fn:fn,args:args,done:done,j:shownJ};
+  var mark=function(txt){if(seq!==LSEQ)return;setStale(txt);};
+  if(!bg){setStale('');$('view').className='wrap';$('view').innerHTML='<div class="load">読み込み中…</div>';}
+  var paint=function(d,stale){var j=dj(d);
+    if(j!==shownJ){var y=window.scrollY,ae=document.activeElement,fid=ae&&ae.id&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)?ae.id:'',ss=fid?ae.selectionStart:0,se=fid?ae.selectionEnd:0;
+      if(shownJ)closeSheet();   /* r8b：中身が変わったら、前のデータで開いた案内は閉じる */
+      done(d);window.scrollTo(0,shownJ?y:0);shownJ=me.j=j;
+      if(fid&&$(fid)){try{$(fid).focus();$(fid).setSelectionRange(ss,se);}catch(e){}}}   /* r8b（レビュー中2）：入力中の欄（名前でさがす）はそのまま打てるように */
+    if(stale){shownAt=d._at;mark('更新中…（'+ago(shownAt)+'のデータ）');}else mark('');};
+  var old=function(d){if(seq!==LSEQ||fresh||!d||d._miss||!d._at||d._at<=shownAt)return;paint(d,true);};
+  if(bg){shownAt=1;mark('更新中…');}
+  else{var c=ckGet(key);   /* 端末の保存は、サーバーがこの端末の登録を確かめてから（peek が通ってから）出す。解除された端末には出さない */
+    call(fn,args.concat(['peek']),function(d){if(c&&c.d&&tokGet()){c.d._at=c.at||c.t;old(c.d);}old(d);},function(){});}
+  call(fn,args.concat(['']),function(d){ckPut(key,d);if(seq!==LSEQ)return;fresh=true;paint(d,false);prefetch(fn);},
+    function(m,off){if(seq!==LSEQ)return;fresh=true;if(shownJ&&!off){mark('前回のデータ（最新を読み込めませんでした：'+(m||'エラー')+'）');return;}setStale('');closeSheet();$('view').className='wrap';$('view').innerHTML='<div class="err">読み込めませんでした：'+esc(m)+'</div>';});}   /* r8b：止めているときは出ている数字も消す */
+/* r8b（レビュー中1）：「更新中…」と、今の管理画面リンクを押せなくする印は body に付ける（画面の描き直し・下から出る案内でも外れない） */
+function setStale(txt){STALE=txt||'';var s=$('sub');s.textContent=s.textContent.replace(/・(更新中…|前回のデータ).*$/,'')+(STALE?'・'+STALE:'');document.body.classList.toggle('stale',!!STALE);}
+/* r8：最初に1画面読めたら、ほかのタブ（今日・お客様・お金）のデータもうしろで1回だけ読んでおく（次にタブを押したとき、すぐ出るように） */
+function prefetch(fn){if(PRE)return;PRE=true;[['v2Today',[]],['v2Customers',[]],['v2Money',['']]].forEach(function(x){if(x[0]===fn)return;
+  call(x[0],x[1].concat(['']),function(d){ckPut(x[0]+'|'+JSON.stringify(x[1]),d);},function(){});});}
+/* r8：ほかのタブから戻ってきたら、今の画面を最新に読み直す（30秒以上はなれていたとき・今の管理画面を開いたあとは必ず） */
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://script.google.com/"]');if(a)LEFT=true;},true);   /* r8b（レビュー中3）：今の管理画面を開いたら、戻ったときに必ず読み直す */
+document.addEventListener('visibilitychange',function(){if(document.hidden){HID=Date.now();return;}
+  if(HID&&(LEFT||Date.now()-HID>30000)&&CUR&&$('view').className.indexOf('v-lock')<0&&!$('view').querySelector('.load')){LEFT=false;load(CUR.fn,CUR.args,CUR.done,true);}HID=0;});
 function oldLink(d,label){return d&&d.oldAdmin?'<a class="old" href="'+esc(d.oldAdmin)+'" target="_blank" rel="noopener">'+esc(label||'変更は今の管理画面で ›')+'</a>':'<div class="note">'+(GAS?'（今の管理画面のURLが未設定です）':'変更は、Googleログインの管理画面（今までのURL）から行います。')+'</div>';}
 function go(t){S.tab=t;S.cust=null;nav();
   if(t==='today')load('v2Today',[],vToday);
@@ -353,6 +394,6 @@ function closeSheet(){$('sheet').classList.remove('on');}
   var m=location.hash.match(/pair=([A-Za-z0-9-]+)/);
   if(m){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}pairDo(m[1]);return;}   /* 連携コードはアドレス欄からすぐ消す */
   if(tokGet()){start(p.tab,p.cid);return;}
-  idbGet(function(v){if(v){try{localStorage.setItem(TK,v);}catch(e){}start(p.tab,p.cid);}else lockScreen('');});})();
+  idbGet(function(v){if(v){tokSet(v);start(p.tab,p.cid);}else lockScreen('');});   /* r8b（レビュー低5）：tokSet を通す（端末の保存データは消える） */})();
 </script>
 </body></html>
